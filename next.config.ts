@@ -10,11 +10,15 @@ const nextConfig: NextConfig = {
   // inference and standalone file-tracing both resolve to this project.
   outputFileTracingRoot: root,
   turbopack: { root },
+  async rewrites() {
+    // Pages API routes may send Content-Encoding; App Router handlers may not.
+    return { beforeFiles: [{ source: "/dl/:path*", destination: "/api/dl/:path*" }] };
+  },
   async headers() {
     return [
       {
         // Tiny version pointer — must always be fresh. The big jobs.json is
-        // served (cached + negotiated) by app/dl/[file]/route.ts.
+        // served (cached + negotiated) by pages/api/dl/[file].ts.
         source: "/search-meta.json",
         headers: [{ key: "Cache-Control", value: "no-cache" }],
       },

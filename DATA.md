@@ -29,7 +29,7 @@ browser from `jobs.json` via `minisearch-wasm` `addAllJSON`.
 
 ## Serving
 
-- `app/dl/[file]/route.ts` serves `public/jobs.json` with brotli/gzip negotiation
+- `pages/api/dl/[file].ts` (via the /dl rewrite) serves `public/jobs.json` with brotli/gzip negotiation
   (immutable; fetched with `?v=<version>`).
 - `public/search-meta.json` is served fresh (no-cache) as the version pointer.
 
